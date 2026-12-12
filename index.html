@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#121212">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="YT Playlist">
+  <title>YT Rating Playlist</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff0000'/><polygon points='38,28 74,50 38,72' fill='white'/></svg>">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 14px 14px 36px 14px;
+      background: #121212;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Górny pasek i status chmury */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .app-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .sync-pill {
+      background: #222;
+      border: 1px solid #333;
+      color: #aaa;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sync-pill.ok { color: #4caf50; border-color: #2e5a31; }
+    .sync-pill.err { color: #ff5252; border-color: #6b2a2a; }
+
+    /* Zakładki */
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      flex: 1;
+      padding: 11px;
+      background: #1e1e1e;
+      color: #aaa;
+      border: 1px solid #2e2e2e;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #ff0000; color: #fff; border-color: #ff0000; }
+
+    /* Karty i formularze */
+    .card {
+      background: #1b1b1b;
+      border: 1px solid #2b2b2b;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .section-label {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .row:last-child { margin-bottom: 0; }
+
+    input[type="number"], input[type="text"], input[type="password"], select {
+      background: #252525;
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      color: #fff;
+      padding: 11px 12px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #ff0000; }
+
+    button.primary {
+      flex: 1;
+      padding: 13px 16px;
+      background: #ff0000;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary:active { background: #cc0000; }
+
+    button.secondary {
+      flex: 1;
+      padding: 11px 12px;
+      background: #2a2a2a;
+      color: #eee;
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary:active { background: #383838; }
+
+    /* Szybkie presety czasu */
+    .presets { display: flex; gap: 6px; margin-bottom: 12px; }
+    .preset-btn {
+      flex: 1;
+      padding: 8px 4px;
+      background: #242424;
+      border: 1px solid #343434;
+      border-radius: 8px;
+      color: #ccc;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn.active { border-color: #ff0000; color: #fff; background: #2f1b1b; }
+
+    /* Tagi w Generatorze */
+    #gen-tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .tag-chip {
+      padding: 7px 12px;
+      background: #242424;
+      color: #ccc;
+      border: 1px solid #363636;
+      border-radius: 18px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tag-chip.active { background: #ff0000; color: #fff; border-color: #ff0000; font-weight: 700; }
+
+    #pool-info { font-size: 12px; color: #999; margin-bottom: 10px; }
+
+    /* Wynik playlisty i szybka korekta ocen */
+    #result-box { display: none; }
+    #summary { font-size: 13px; color: #4caf50; font-weight: 700; margin-bottom: 10px; }
+    .launch-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 14px;
+      background: #ff0000;
+      color: #fff;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .track-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .track-item {
+      background: #222;
+      border: 1px solid #303030;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .track-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .track-title { font-size: 13px; font-weight: 700; line-height: 1.35; color: #f0f0f0; }
+    .track-meta { font-size: 12px; color: #999; white-space: nowrap; }
+    .quick-rate-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .rate-badge { font-size: 13px; font-weight: 800; color: #ff6b6b; }
+    .rate-actions { display: flex; gap: 6px; }
+    .mini-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid #3c3c3c;
+      background: #2c2c2c;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn.down { color: #ff7675; border-color: #5a2d2d; background: #331f1f; }
+    .mini-btn.up { color: #55efc4; border-color: #285447; background: #1d332c; }
+
+    /* Baza utworów */
+    #db-list { display: flex; flex-direction: column; gap: 8px; }
+    .db-card { background: #1b1b1b; border: 1px solid #2b2b2b; border-radius: 10px; padding: 10px 12px; }
+    .db-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px 0; align-items: center; }
+    .db-tag {
+      background: #272727;
+      border: 1px solid #3b3b3b;
+      border-radius: 12px;
+      padding: 3px 8px;
+      font-size: 11px;
+      color: #ccc;
+      cursor: pointer;
+    }
+    .db-tag-input {
+      width: 92px !important;
+      padding: 4px 8px !important;
+      font-size: 12px !important;
+      border-radius: 12px !important;
+    }
+    .db-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .db-rating-input { width: 68px !important; padding: 6px 8px !important; text-align: center; font-weight: 700; }
+    .del-btn {
+      padding: 7px 11px;
+      background: #361e1e;
+      color: #ff6b6b;
+      border: 1px solid #592929;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-msg { font-size: 12px; color: #4caf50; margin-top: 8px; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="app-title">YT Playlist</div>
+    <button id="sync-pill" class="sync-pill">Niepołączono</button>
+  </div>
+
+  <!-- PANEL KONFIGURACJI CHMURY -->
+  <div id="cloud-card" class="card">
+    <div class="section-label">Połączenie z GitHub Gist</div>
+    <div class="row">
+      <input type="password" id="cfg-token" placeholder="GitHub Token (gist)" style="flex: 1;">
+    </div>
+    <div class="row">
+      <input type="text" id="cfg-gist" placeholder="Gist ID z wtyczki" style="flex: 1;">
+      <button id="cfg-save" class="primary" style="flex: 0 0 auto; padding: 11px 16px;">Połącz</button>
+    </div>
+    <div id="cfg-status" class="status-msg"></div>
+  </div>
+
+  <div class="tabs">
+    <button id="tab-gen" class="tab-btn active">Generator</button>
+    <button id="tab-db" class="tab-btn">Baza (0)</button>
+  </div>
+
+  <!-- ZAKŁADKA 1: GENERATOR -->
+  <div id="view-gen">
+    <div class="card">
+      <div id="gen-tags-box" style="display: none; margin-bottom: 12px;">
+        <div class="section-label">Wybierz tagi / gatunki</div>
+        <div id="gen-tag-chips"></div>
+      </div>
+
+      <div id="pool-info">Ładowanie bazy...</div>
+
+      <div class="presets">
+        <button class="preset-btn" data-min="10">10 min</button>
+        <button class="preset-btn active" data-min="15">15 min</button>
+        <button class="preset-btn" data-min="30">30 min</button>
+        <button class="preset-btn" data-min="45">45 min</button>
+        <button class="preset-btn" data-min="60">60 min</button>
+      </div>
+
+      <div class="row">
+        <input type="number" id="minutes" value="15" min="1" max="180" style="width: 82px; text-align: center; font-weight: 800;">
+        <button id="generate-btn" class="primary">Generuj playlistę</button>
+      </div>
+    </div>
+
+    <div id="result-box" class="card">
+      <div id="summary"></div>
+      <a id="open-yt-link" class="launch-link" href="#" target="_blank" rel="noopener">Odtwórz kolejkę na YouTube</a>
+      <div class="row">
+        <button id="copy-link-btn" class="secondary">Kopiuj link do playlisty</button>
+      </div>
+
+      <div class="section-label" style="margin-top: 14px;">Szybka korekta ocen (przed lub po trasie)</div>
+      <div id="generated-tracks" class="track-list"></div>
+    </div>
+  </div>
+
+  <!-- ZAKŁADKA 2: BAZA -->
+  <div id="view-db" style="display: none;">
+    <div class="card">
+      <div class="row">
+        <input type="text" id="db-search" placeholder="Szukaj tytułu lub tagu..." style="flex: 1;">
+      </div>
+      <div class="row">
+        <select id="db-tag-filter" style="flex: 1;">
+          <option value="__ALL__">Wszystkie tagi</option>
+        </select>
+        <select id="db-sort" style="flex: 1;">
+          <option value="rating-desc">Ocena: najwyższa</option>
+          <option value="rating-asc">Ocena: najniższa</option>
+          <option value="recent">Ostatnie zmiany</option>
+          <option value="title">Tytuł A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div id="db-list"></div>
+  </div>
+
+  <script>
+    const GIST_FILENAME = "yt-ratings-db.json";
+    const selectedGenTags = new Set();
+    let currentGeneratedIds = [];
+    let syncTimer = null;
+
+    let state = {
+      token: localStorage.getItem("yt_cloud_token") || "",
+      gistId: localStorage.getItem("yt_cloud_gist") || "",
+      songs: JSON.parse(localStorage.getItem("yt_local_songs") || "{}"),
+      deletedIds: JSON.parse(localStorage.getItem("yt_local_deleted") || "{}")
+    };
+
+    function persistLocal() {
+      localStorage.setItem("yt_local_songs", JSON.stringify(state.songs));
+      localStorage.setItem("yt_local_deleted", JSON.stringify(state.deletedIds));
+    }
+
+    function normalizeTag(raw) {
+      return String(raw || "").trim().toLowerCase().replace(/^#+/, "").slice(0, 32);
+    }
+
+    function parseTagsInput(raw) {
+      const unique = new Set();
+      for (const part of String(raw || "").split(",")) {
+        const clean = normalizeTag(part);
+        if (clean) unique.add(clean);
+      }
+      return Array.from(unique);
+    }
+
+    function getSongTags(song) {
+      return Array.isArray(song?.tags) ? song.tags : [];
+    }
+
+    function formatDuration(seconds) {
+      const s = Math.max(0, Math.round(seconds));
+      const min = Math.floor(s / 60);
+      const sec = String(s % 60).padStart(2, "0");
+      return `${min}:${sec}`;
+    }
+
+    function setSyncPill(text, mode = "") {
+      const pill = document.getElementById("sync-pill");
+      pill.textContent = text;
+      pill.className = "sync-pill" + (mode ? " " + mode : "");
+    }
+
+    // --- SYNCHRONIZACJA Z GITHUB GIST ---
+    function mergeSongRecords(localSongs, remoteSongs, localDeleted = {}, remoteDeleted = {}) {
+      const mergedDeleted = { ...remoteDeleted, ...localDeleted };
+      for (const [id, ts] of Object.entries(remoteDeleted)) {
+        if ((localDeleted[id] || 0) < ts) mergedDeleted[id] = ts;
+      }
+
+      const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+      for (const [id, ts] of Object.entries(mergedDeleted)) {
+        if (ts < cutoff) delete mergedDeleted[id];
+      }
+
+      const allIds = new Set([...Object.keys(localSongs || {}), ...Object.keys(remoteSongs || {})]);
+      const mergedSongs = {};
+
+      for (const id of allIds) {
+        const loc = localSongs?.[id];
+        const rem = remoteSongs?.[id];
+        const latestUpdate = Math.max(loc?.updatedAt || 0, rem?.updatedAt || 0);
+
+        if (mergedDeleted[id] && mergedDeleted[id] >= latestUpdate) continue;
+
+        if (loc && !rem) {
+          mergedSongs[id] = loc;
+        } else if (rem && !loc) {
+          mergedSongs[id] = rem;
+        } else if (loc && rem) {
+          const newer = (rem.updatedAt || 0) > (loc.updatedAt || 0) ? rem : loc;
+          const lastPlayed = Math.max(loc.lastPlayedAt || 0, rem.lastPlayedAt || 0) || null;
+          mergedSongs[id] = {
+            id: id,
+            title: newer.title || loc.title || rem.title || "Nieznany utwór",
+            duration: newer.duration || loc.duration || rem.duration || 180,
+            rating: newer.rating,
+            tags: Array.isArray(newer.tags) ? newer.tags : [],
+            updatedAt: Math.max(loc.updatedAt || 0, rem.updatedAt || 0),
+            lastPlayedAt: lastPlayed
+          };
+        }
+      }
+
+      return { songs: mergedSongs, deletedIds: mergedDeleted };
+    }
+
+    async function syncWithCloud(pushLocal = false) {
+      if (!state.token || !state.gistId) {
+        setSyncPill("Skonfiguruj chmurę", "err");
+        return false;
+      }
+
+      setSyncPill("Synchronizacja...");
+
+      try {
+        const getRes = await fetch(`https://api.github.com/gists/${state.gistId}`, {
+          headers: {
+            "Authorization": `Bearer ${state.token}`,
+            "Accept": "application/vnd.github+json"
+          },
+          cache: "no-store"
+        });
+
+        if (!getRes.ok) throw new Error(`HTTP ${getRes.status}`);
+
+        const gistData = await getRes.json();
+        const fileObj = gistData.files?.[GIST_FILENAME];
+
+        let remoteSongs = {};
+        let remoteDeleted = {};
+
+        if (fileObj) {
+          let rawText = fileObj.content || "";
+          if (fileObj.truncated && fileObj.raw_url) {
+            const rawRes = await fetch(fileObj.raw_url, { cache: "no-store" });
+            if (rawRes.ok) rawText = await rawRes.text();
+          }
+          if (rawText.trim()) {
+            const parsed = JSON.parse(rawText);
+            remoteSongs = parsed.songs || {};
+            remoteDeleted = parsed.deletedIds || {};
+          }
+        }
+
+        const merged = mergeSongRecords(state.songs, remoteSongs, state.deletedIds, remoteDeleted);
+        state.songs = merged.songs;
+        state.deletedIds = merged.deletedIds;
+        persistLocal();
+
+        const remoteChanged = JSON.stringify(merged.songs) !== JSON.stringify(remoteSongs);
+        if (pushLocal || remoteChanged) {
+          const payload = {
+            version: "0.8",
+            syncedAt: new Date().toISOString(),
+            songs: state.songs,
+            deletedIds: state.deletedIds
+          };
+
+          const patchRes = await fetch(`https://api.github.com/gists/${state.gistId}`, {
+            method: "PATCH",
+            headers: {
+              "Authorization": `Bearer ${state.token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              files: {
+                [GIST_FILENAME]: {
+                  content: JSON.stringify(payload, null, 2)
+                }
+              }
+            })
+          });
+
+          if (!patchRes.ok) throw new Error(`HTTP ${patchRes.status}`);
+        }
+
+        const timeStr = new Date().toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+        setSyncPill(`Sync ${timeStr}`, "ok");
+        refreshAllViews();
+        return true;
+      } catch (err) {
+        setSyncPill(`Błąd sync (${err.message})`, "err");
+        return false;
+      }
+    }
+
+    function schedulePush() {
+      if (syncTimer) clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => syncWithCloud(true), 1200);
+    }
+
+    // --- UI I FILTROWANIE ---
+    function getAllTagCounts() {
+      const counts = new Map();
+      for (const song of Object.values(state.songs)) {
+        for (const tag of getSongTags(song)) {
+          counts.set(tag, (counts.get(tag) || 0) + 1);
+        }
+      }
+      return Array.from(counts.entries())
+        .map(([tag, count]) => ({ tag, count }))
+        .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, "pl"));
+    }
+
+    function filterBySelectedTags(songs) {
+      if (selectedGenTags.size === 0) return songs;
+      return songs.filter(s => getSongTags(s).some(t => selectedGenTags.has(t)));
+    }
+
+    function refreshAllViews() {
+      const allSongs = Object.values(state.songs);
+      const total = allSongs.length;
+      document.getElementById("tab-db").textContent = `Baza (${total})`;
+
+      const tagCounts = getAllTagCounts();
+      const existingSet = new Set(tagCounts.map(t => t.tag));
+      for (const t of Array.from(selectedGenTags)) {
+        if (!existingSet.has(t)) selectedGenTags.delete(t);
+      }
+
+      const tagsBox = document.getElementById("gen-tags-box");
+      const chipsEl = document.getElementById("gen-tag-chips");
+      chipsEl.replaceChildren();
+
+      if (tagCounts.length > 0) {
+        tagsBox.style.display = "block";
+        const allBtn = document.createElement("button");
+        allBtn.className = "tag-chip" + (selectedGenTags.size === 0 ? " active" : "");
+        allBtn.textContent = `Wszystkie (${total})`;
+        allBtn.onclick = () => { selectedGenTags.clear(); refreshAllViews(); };
+        chipsEl.appendChild(allBtn);
+
+        for (const { tag, count } of tagCounts) {
+          const btn = document.createElement("button");
+          btn.className = "tag-chip" + (selectedGenTags.has(tag) ? " active" : "");
+          btn.textContent = `#${tag} (${count})`;
+          btn.onclick = () => {
+            if (selectedGenTags.has(tag)) selectedGenTags.delete(tag);
+            else selectedGenTags.add(tag);
+            refreshAllViews();
+          };
+          chipsEl.appendChild(btn);
+        }
+      } else {
+        tagsBox.style.display = "none";
+      }
+
+      const pool = filterBySelectedTags(allSongs);
+      document.getElementById("pool-info").textContent = selectedGenTags.size > 0
+        ? `Wybrana pula: ${pool.length} z ${total} utworów`
+        : `Dostępne utwory w bazie: ${total}`;
+
+      // Aktualizacja filtra tagów w Bazie
+      const dbTagSelect = document.getElementById("db-tag-filter");
+      const prev = dbTagSelect.value;
+      dbTagSelect.replaceChildren();
+
+      const optAll = document.createElement("option");
+      optAll.value = "__ALL__";
+      optAll.textContent = `Wszystkie tagi (${total})`;
+      dbTagSelect.appendChild(optAll);
+
+      const untagged = allSongs.filter(s => getSongTags(s).length === 0).length;
+      const optUn = document.createElement("option");
+      optUn.value = "__UNTAGGED__";
+      optUn.textContent = `Bez tagów (${untagged})`;
+      dbTagSelect.appendChild(optUn);
+
+      for (const { tag, count } of tagCounts) {
+        const opt = document.createElement("option");
+        opt.value = tag;
+        opt.textContent = `#${tag} (${count})`;
+        dbTagSelect.appendChild(opt);
+      }
+
+      dbTagSelect.value = (prev === "__ALL__" || prev === "__UNTAGGED__" || existingSet.has(prev))
+        ? prev
+        : "__ALL__";
+
+      if (currentGeneratedIds.length > 0) renderGeneratedTracks();
+      if (document.getElementById("view-db").style.display !== "none") renderDbList();
+    }
+
+    // --- ALGORYTM PLECAKOWY + ŚWIEŻOŚĆ ---
+    function calculateSongScore(song) {
+      const now = Date.now();
+      const lastPlayed = song.lastPlayedAt || 0;
+      const hours = lastPlayed ? (now - lastPlayed) / (1000 * 60 * 60) : 9999;
+
+      let mult = 1.0;
+      if (hours < 12) mult = 0.35;
+      else if (hours < 48) mult = 0.65;
+      else if (hours < 168) mult = 1.0;
+      else mult = 1.25;
+
+      return (song.rating * mult) + (Math.random() * 0.35);
+    }
+
+    function solveKnapsack(songs, targetSeconds) {
+      const longest = songs.reduce((m, s) => Math.max(m, Math.round(s.duration)), 0);
+      const upperBound = targetSeconds + Math.min(longest, 3600);
+      const n = songs.length;
+      const stride = upperBound + 1;
+      const dp = new Float64Array(stride);
+      dp.fill(-1);
+      dp[0] = 0;
+      const keep = new Uint8Array(n * stride);
+
+      for (let i = 0; i < n; i++) {
+        const weight = Math.max(1, Math.round(songs[i].duration));
+        const value = songs[i].score * weight;
+        if (weight > upperBound) continue;
+
+        for (let w = upperBound; w >= weight; w--) {
+          if (dp[w - weight] >= 0) {
+            const cand = dp[w - weight] + value;
+            if (cand > dp[w]) {
+              dp[w] = cand;
+              keep[i * stride + w] = 1;
+            }
+          }
+        }
+      }
+
+      let bestW = -1;
+      let bestMetric = -Infinity;
+      for (let w = targetSeconds; w <= upperBound; w++) {
+        if (dp[w] >= 0) {
+          const metric = (dp[w] / w) - (((w - targetSeconds) / 60) * 0.05);
+          if (metric > bestMetric) {
+            bestMetric = metric;
+            bestW = w;
+          }
+        }
+      }
+
+      if (bestW === -1) {
+        for (let w = targetSeconds - 1; w >= 1; w--) {
+          if (dp[w] >= 0) { bestW = w; break; }
+        }
+      }
+      if (bestW <= 0) return [];
+
+      const selected = [];
+      let w = bestW;
+      for (let i = n - 1; i >= 0; i--) {
+        if (keep[i * stride + w] === 1) {
+          selected.push(songs[i]);
+          w -= Math.max(1, Math.round(songs[i].duration));
+        }
+      }
+
+      for (let i = selected.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [selected[i], selected[j]] = [selected[j], selected[i]];
+      }
+      return selected;
+    }
+
+    function renderGeneratedTracks() {
+      const container = document.getElementById("generated-tracks");
+      container.replaceChildren();
+
+      for (const id of currentGeneratedIds) {
+        const song = state.songs[id];
+        if (!song) continue;
+
+        const item = document.createElement("div");
+        item.className = "track-item";
+
+        const top = document.createElement("div");
+        top.className = "track-top";
+
+        const title = document.createElement("div");
+        title.className = "track-title";
+        title.textContent = song.title;
+
+        const meta = document.createElement("div");
+        meta.className = "track-meta";
+        meta.textContent = formatDuration(song.duration);
+
+        top.appendChild(title);
+        top.appendChild(meta);
+
+        const bottom = document.createElement("div");
+        bottom.className = "quick-rate-row";
+
+        const badge = document.createElement("div");
+        badge.className = "rate-badge";
+        badge.textContent = `Ocena: ${song.rating}/10`;
+
+        const actions = document.createElement("div");
+        actions.className = "rate-actions";
+
+        const applyDelta = (delta) => {
+          const next = Math.min(10, Math.max(1, Math.round((song.rating + delta) * 10) / 10));
+          song.rating = next;
+          song.updatedAt = Date.now();
+          persistLocal();
+          renderGeneratedTracks();
+          schedulePush();
+        };
+
+        const btnSkip = document.createElement("button");
+        btnSkip.className = "mini-btn down";
+        btnSkip.textContent = "-0.5 (skip)";
+        btnSkip.onclick = () => applyDelta(-0.5);
+
+        const btnMinus = document.createElement("button");
+        btnMinus.className = "mini-btn";
+        btnMinus.textContent = "-1";
+        btnMinus.onclick = () => applyDelta(-1);
+
+        const btnPlus = document.createElement("button");
+        btnPlus.className = "mini-btn up";
+        btnPlus.textContent = "+0.2";
+        btnPlus.onclick = () => applyDelta(0.2);
+
+        actions.appendChild(btnSkip);
+        actions.appendChild(btnMinus);
+        actions.appendChild(btnPlus);
+
+        bottom.appendChild(badge);
+        bottom.appendChild(actions);
+
+        item.appendChild(top);
+        item.appendChild(bottom);
+        container.appendChild(item);
+      }
+    }
+
+    document.getElementById("generate-btn").addEventListener("click", () => {
+      const rawMin = parseInt(document.getElementById("minutes").value, 10) || 15;
+      const targetMinutes = Math.min(180, Math.max(1, rawMin));
+      const targetSeconds = targetMinutes * 60;
+
+      const allSongs = Object.values(state.songs);
+      if (allSongs.length === 0) {
+        alert("Baza jest pusta. Połącz się z GitHub Gist, aby pobrać utwory.");
+        return;
+      }
+
+      const pool = filterBySelectedTags(allSongs);
+      if (pool.length === 0) {
+        alert("Brak utworów dla wybranych tagów.");
+        return;
+      }
+
+      const scored = pool.map(s => ({ ...s, score: calculateSongScore(s) }));
+      const selected = solveKnapsack(scored, targetSeconds);
+      if (selected.length === 0) return;
+
+      const now = Date.now();
+      let totalSeconds = 0;
+      currentGeneratedIds = [];
+
+      for (const s of selected) {
+        totalSeconds += Math.round(s.duration);
+        currentGeneratedIds.push(s.id);
+        if (state.songs[s.id]) {
+          state.songs[s.id].lastPlayedAt = now;
+        }
+      }
+      persistLocal();
+      schedulePush();
+
+      const url = `https://www.youtube.com/watch_videos?video_ids=${currentGeneratedIds.join(",")}`;
+      document.getElementById("open-yt-link").href = url;
+      document.getElementById("summary").textContent =
+        `Wybrano ${selected.length} utw. (${formatDuration(totalSeconds)} / min. ${targetMinutes}:00)`;
+
+      renderGeneratedTracks();
+      document.getElementById("result-box").style.display = "block";
+    });
+
+    document.getElementById("copy-link-btn").addEventListener("click", async () => {
+      const url = document.getElementById("open-yt-link").href;
+      if (!url || url.endsWith("#")) return;
+      await navigator.clipboard.writeText(url);
+      const btn = document.getElementById("copy-link-btn");
+      btn.textContent = "Skopiowano!";
+      setTimeout(() => { btn.textContent = "Kopiuj link do playlisty"; }, 1500);
+    });
+
+    // Presety czasu
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("minutes").value = btn.dataset.min;
+      });
+    });
+
+    // --- ZAKŁADKA BAZA ---
+    function renderDbList() {
+      let songs = Object.values(state.songs);
+      const query = document.getElementById("db-search").value.trim().toLowerCase();
+      const tagFilter = document.getElementById("db-tag-filter").value;
+      const sortMode = document.getElementById("db-sort").value;
+
+      if (tagFilter === "__UNTAGGED__") {
+        songs = songs.filter(s => getSongTags(s).length === 0);
+      } else if (tagFilter !== "__ALL__") {
+        songs = songs.filter(s => getSongTags(s).includes(tagFilter));
+      }
+
+      if (query) {
+        songs = songs.filter(s =>
+          s.title.toLowerCase().includes(query) ||
+          getSongTags(s).some(t => t.includes(query))
+        );
+      }
+
+      songs.sort((a, b) => {
+        if (sortMode === "rating-desc") return b.rating - a.rating;
+        if (sortMode === "rating-asc") return a.rating - b.rating;
+        if (sortMode === "recent") return (b.updatedAt || 0) - (a.updatedAt || 0);
+        if (sortMode === "title") return a.title.localeCompare(b.title, "pl");
+        return 0;
+      });
+
+      const container = document.getElementById("db-list");
+      container.replaceChildren();
+
+      for (const song of songs) {
+        const card = document.createElement("div");
+        card.className = "db-card";
+
+        const top = document.createElement("div");
+        top.className = "track-top";
+        top.style.marginBottom = "0";
+
+        const title = document.createElement("div");
+        title.className = "track-title";
+        title.textContent = song.title;
+
+        const dur = document.createElement("div");
+        dur.className = "track-meta";
+        dur.textContent = formatDuration(song.duration);
+
+        top.appendChild(title);
+        top.appendChild(dur);
+
+        const tagsRow = document.createElement("div");
+        tagsRow.className = "db-tags";
+
+        for (const tag of getSongTags(song)) {
+          const pill = document.createElement("span");
+          pill.className = "db-tag";
+          pill.textContent = `#${tag} ×`;
+          pill.onclick = () => {
+            song.tags = getSongTags(song).filter(t => t !== tag);
+            song.updatedAt = Date.now();
+            persistLocal();
+            refreshAllViews();
+            schedulePush();
+          };
+          tagsRow.appendChild(pill);
+        }
+
+        const tagInput = document.createElement("input");
+        tagInput.type = "text";
+        tagInput.className = "db-tag-input";
+        tagInput.placeholder = "+ tag";
+        tagInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const added = parseTagsInput(tagInput.value);
+            tagInput.value = "";
+            if (added.length === 0) return;
+            const merged = new Set(getSongTags(song));
+            added.forEach(t => merged.add(t));
+            song.tags = Array.from(merged);
+            song.updatedAt = Date.now();
+            persistLocal();
+            refreshAllViews();
+            schedulePush();
+          }
+        });
+        tagsRow.appendChild(tagInput);
+
+        const bottom = document.createElement("div");
+        bottom.className = "db-bottom";
+
+        const ratingInput = document.createElement("input");
+        ratingInput.type = "number";
+        ratingInput.className = "db-rating-input";
+        ratingInput.min = "1";
+        ratingInput.max = "10";
+        ratingInput.step = "0.1";
+        ratingInput.value = song.rating;
+        ratingInput.addEventListener("change", () => {
+          const val = parseFloat(ratingInput.value.replace(",", "."));
+          if (isNaN(val)) { ratingInput.value = song.rating; return; }
+          const clamped = Math.min(10, Math.max(1, Math.round(val * 10) / 10));
+          ratingInput.value = clamped;
+          song.rating = clamped;
+          song.updatedAt = Date.now();
+          persistLocal();
+          schedulePush();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "del-btn";
+        delBtn.textContent = "Usuń";
+        delBtn.onclick = () => {
+          delete state.songs[song.id];
+          state.deletedIds[song.id] = Date.now();
+          persistLocal();
+          refreshAllViews();
+          schedulePush();
+        };
+
+        bottom.appendChild(ratingInput);
+        bottom.appendChild(delBtn);
+
+        card.appendChild(top);
+        card.appendChild(tagsRow);
+        card.appendChild(bottom);
+        container.appendChild(card);
+      }
+    }
+
+    document.getElementById("db-search").addEventListener("input", renderDbList);
+    document.getElementById("db-tag-filter").addEventListener("change", renderDbList);
+    document.getElementById("db-sort").addEventListener("change", renderDbList);
+
+    // Zakładki
+    document.getElementById("tab-gen").addEventListener("click", () => {
+      document.getElementById("view-gen").style.display = "block";
+      document.getElementById("view-db").style.display = "none";
+      document.getElementById("tab-gen").classList.add("active");
+      document.getElementById("tab-db").classList.remove("active");
+    });
+
+    document.getElementById("tab-db").addEventListener("click", () => {
+      document.getElementById("view-gen").style.display = "none";
+      document.getElementById("view-db").style.display = "block";
+      document.getElementById("tab-gen").classList.remove("active");
+      document.getElementById("tab-db").classList.add("active");
+      renderDbList();
+    });
+
+    // Konfiguracja i ręczna synchronizacja
+    document.getElementById("sync-pill").addEventListener("click", () => {
+      const card = document.getElementById("cloud-card");
+      if (card.style.display === "none") {
+        card.style.display = "block";
+      } else if (state.token && state.gistId) {
+        syncWithCloud(false);
+      }
+    });
+
+    document.getElementById("cfg-save").addEventListener("click", async () => {
+      const token = document.getElementById("cfg-token").value.trim();
+      const gistId = document.getElementById("cfg-gist").value.trim();
+      const statusEl = document.getElementById("cfg-status");
+
+      if (!token || !gistId) {
+        statusEl.style.color = "#ff5252";
+        statusEl.textContent = "Wpisz zarówno GitHub Token, jak i Gist ID.";
+        return;
+      }
+
+      state.token = token;
+      state.gistId = gistId;
+      localStorage.setItem("yt_cloud_token", token);
+      localStorage.setItem("yt_cloud_gist", gistId);
+
+      statusEl.style.color = "#4caf50";
+      statusEl.textContent = "Łączenie...";
+
+      const ok = await syncWithCloud(false);
+      if (ok) {
+        statusEl.textContent = "Połączono! Dane zapisane w pamięci telefonu.";
+        setTimeout(() => { document.getElementById("cloud-card").style.display = "none"; }, 1200);
+      } else {
+        statusEl.style.color = "#ff5252";
+        statusEl.textContent = "Błąd połączenia – sprawdź Token oraz Gist ID.";
+      }
+    });
+
+    // Start aplikacji
+    function init() {
+      document.getElementById("cfg-token").value = state.token;
+      document.getElementById("cfg-gist").value = state.gistId;
+      refreshAllViews();
+
+      if (state.token && state.gistId) {
+        document.getElementById("cloud-card").style.display = "none";
+        syncWithCloud(false);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
