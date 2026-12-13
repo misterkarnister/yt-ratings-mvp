@@ -153,4 +153,655 @@
 
     .hero h1 {
       font-size: clamp(2rem, 4vw, 2.85rem);
-      line-height:
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--red-bright);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #ffffff;
+      border: 1px solid var(--red-bright);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--card-hover);
+      border-color: #555555;
+    }
+
+    /* Interactive UI Mockup */
+    .mockup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ui-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .ui-status {
+      font-size: 0.78rem;
+      color: var(--green);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .ui-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .ui-minimize {
+      width: 26px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .rating-row {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .r-btn {
+      background: #2b2b2b;
+      border: 1px solid #3a3a3a;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 6px 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .r-btn:hover {
+      background: #383838;
+    }
+
+    .r-btn.active {
+      background: var(--red);
+      border-color: var(--red-bright);
+      color: #ffffff;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag-chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #2a2a2a;
+      border: 1px solid #3d3d3d;
+      color: var(--text);
+    }
+
+    .tag-chip.include {
+      background: var(--green-bg);
+      border-color: rgba(46, 204, 113, 0.45);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .tag-input-mock {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+    }
+
+    .gen-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .gen-badge {
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(229, 9, 20, 0.14);
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      color: var(--red-bright);
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* How it works */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--red-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .step-box h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Privacy Policy */
+    .privacy-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .privacy-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .privacy-list li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      padding-left: 16px;
+      border-left: 2px solid var(--red);
+    }
+
+    .privacy-list strong {
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 0 32px;
+      }
+      .grid-3, .steps {
+        grid-template-columns: 1fr;
+      }
+      .nav-link.hide-mobile {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#222222" />
+              <stop offset="100%" stop-color="#121212" />
+            </linearGradient>
+            <linearGradient id="noteGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff3b3b" />
+              <stop offset="100%" stop-color="#d90000" />
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bgGrad)" stroke="#333333" stroke-width="4" />
+          <g fill="url(#noteGrad)">
+            <rect x="52" y="28" width="11" height="60" rx="5" />
+            <path d="M58 28 C75 32, 84 44, 80 59 C76 49, 68 43, 58 42 Z" />
+            <ellipse cx="44" cy="89" rx="18" ry="13.5" transform="rotate(-20 44 89)" />
+          </g>
+          <polygon points="93,18 97.5,29.5 110,30 100.2,37.8 103.5,50 93,42.8 82.5,50 85.8,37.8 76,30 88.5,29.5" fill="#ffc107" stroke="#181818" stroke-width="3.5" stroke-linejoin="round" />
+        </svg>
+        <span>YT Rating Playlist</span>
+        <span class="badge-version">v1.0.1</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="#features" class="nav-link hide-mobile" data-en="Features" data-pl="Funkcje">Features</a>
+        <a href="#how-it-works" class="nav-link hide-mobile" data-en="How it works" data-pl="Jak to działa">How it works</a>
+        <a href="#privacy" class="nav-link" data-en="Privacy" data-pl="Prywatność">Privacy</a>
+        <button id="langToggle" class="lang-btn" type="button" title="Switch language / Zmień język">PL</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top: none;">
+      <div>
+        <div class="hero-pill" data-en="Firefox Desktop & Android • YouTube & YT Music" data-pl="Firefox PC i Android • YouTube i YT Music">
+          Firefox Desktop & Android • YouTube & YT Music
+        </div>
+        <h1>
+          <span data-en="Turn YouTube into a " data-pl="Zamień YouTube w ">Turn YouTube into a </span>
+          <span data-en="self-learning music library." data-pl="inteligentną bibliotekę muzyczną.">self-learning music library.</span>
+        </h1>
+        <p data-en="Rate tracks 1–10 right on the player, organize with custom #tags, auto-adjust scores based on skips or full listens, sync across devices via GitHub Gist, and generate time-targeted playlists with QR codes."
+           data-pl="Oceniaj utwory w skali 1–10 bezpośrednio na odtwarzaczu, porządkuj je własnymi #tagami, korzystaj z automatycznej korekty ocen, synchronizuj bazę przez GitHub Gist i generuj playlisty na zadany czas z kodem QR.">
+          Rate tracks 1–10 right on the player, organize with custom #tags, auto-adjust scores based on skips or full listens, sync across devices via GitHub Gist, and generate time-targeted playlists with QR codes.
+        </p>
+
+        <div class="cta-group">
+          <!-- Podmień href na docelowy link do strony wtyczki w sklepie Mozilla Add-ons -->
+          <a href="https://addons.mozilla.org/firefox/" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
+             data-en="Get it on Firefox Add-ons" data-pl="Pobierz w Firefox Add-ons">
+            Get it on Firefox Add-ons
+          </a>
+          <!-- Podmień href na link do swojego repozytorium GitHub -->
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"
+             data-en="Source Code (GitHub)" data-pl="Kod źródłowy (GitHub)">
+            Source Code (GitHub)
+          </a>
+        </div>
+      </div>
+
+      <div class="mockup-stack" aria-label="Extension UI Preview">
+        <div class="ui-card">
+          <div class="ui-status" data-en="Autoplay started • Cloud: synced" data-pl="Autoodtwarzanie • Chmura: zsynchronizowano">
+            Autoplay started • Cloud: synced
+          </div>
+          <div class="ui-header">
+            <span id="mockRatingLabel">Track rating: 9.3/10</span>
+            <span class="ui-minimize">—</span>
+          </div>
+          <div class="rating-row" id="mockRatings">
+            <button type="button" class="r-btn" data-val="1">1</button>
+            <button type="button" class="r-btn" data-val="2">2</button>
+            <button type="button" class="r-btn" data-val="3">3</button>
+            <button type="button" class="r-btn" data-val="4">4</button>
+            <button type="button" class="r-btn" data-val="5">5</button>
+            <button type="button" class="r-btn" data-val="6">6</button>
+            <button type="button" class="r-btn" data-val="7">7</button>
+            <button type="button" class="r-btn" data-val="8">8</button>
+            <button type="button" class="r-btn active" data-val="9.3">9</button>
+            <button type="button" class="r-btn" data-val="10">10</button>
+          </div>
+          <div class="tag-row">
+            <span class="tag-chip">#eurobeat ×</span>
+            <span class="tag-chip">#nightdrive ×</span>
+            <span class="tag-input-mock" data-en="+ tag (Enter)" data-pl="+ tag (Enter)">+ tag (Enter)</span>
+          </div>
+        </div>
+
+        <div class="ui-card">
+          <div class="ui-header" style="margin-bottom: 8px;">
+            <span data-en="Time-Targeted Generator" data-pl="Generator na zadany czas">Time-Targeted Generator</span>
+            <span class="tag-chip include">+ #eurobeat (12)</span>
+          </div>
+          <div class="gen-bar">
+            <span data-en="Selected 4 tracks (18:01 / min. 15:00)" data-pl="Wybrano 4 utwory (18:01 / min. 15:00)">
+              Selected 4 tracks (18:01 / min. 15:00)
+            </span>
+            <span class="gen-badge">QR + Autoplay</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title" data-en="Built for daily listening" data-pl="Stworzone do codziennego słuchania">Built for daily listening</h2>
+      <p class="section-sub" data-en="Lightweight, zero-tracking, and designed to work seamlessly across desktop and mobile Firefox."
+         data-pl="Lekkie, bez śledzenia i zaprojektowane do płynnego działania na komputerze oraz w Firefoksie na Androidzie.">
+        Lightweight, zero-tracking, and designed to work seamlessly across desktop and mobile Firefox.
+      </p>
+
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-icon">★</div>
+          <h3 data-en="Floating Rating & Tag Bar" data-pl="Pływający pasek ocen i tagów">Floating Rating & Tag Bar</h3>
+          <p data-en="Rate any track 1–10 and attach #tags directly on YouTube or YouTube Music. Collapse into a compact pill whenever you want a clean screen."
+             data-pl="Oceniaj dowolny utwór w skali 1–10 i dodawaj #tagi bezpośrednio na YouTube lub YouTube Music. Zwiń pasek do małej pigułki, gdy nie jest potrzebny.">
+            Rate any track 1–10 and attach #tags directly on YouTube or YouTube Music. Collapse into a compact pill whenever you want a clean screen.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">±</div>
+          <h3 data-en="Smart Score Refinement" data-pl="Inteligentna korekta ocen">Smart Score Refinement</h3>
+          <p data-en="Skipping a rated track before 50% deducts 0.5 points; listening past 85% adds 0.2 points. Freshness weighting prevents repetitive playlists."
+             data-pl="Pominięcie ocenionego utworu przed 50% obniża ocenę o 0,5 pkt, a odsłuchanie powyżej 85% dodaje 0,2 pkt. Waga świeżości zapobiega powtarzaniu tych samych piosenek.">
+            Skipping a rated track before 50% deducts 0.5 points; listening past 85% adds 0.2 points. Freshness weighting prevents repetitive playlists.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⏱</div>
+          <h3 data-en="Knapsack Playlist Builder" data-pl="Generator playlist na czas">Knapsack Playlist Builder</h3>
+          <p data-en="Enter your session length in minutes, include (+ #tag) or exclude (− #tag) moods, and launch with autoplay or scan a QR code on your phone."
+             data-pl="Podaj czas sesji w minutach, uwzględnij (+ #tag) lub wyklucz (− #tag) nastroje i uruchom listę od razu z autoodtwarzaniem lub przez kod QR na telefonie.">
+            Enter your session length in minutes, include (+ #tag) or exclude (− #tag) moods, and launch with autoplay or scan a QR code on your phone.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">∞</div>
+          <h3 data-en="Auto-Discovery & Anti-AFK" data-pl="Auto-odkrywanie i Anti-AFK">Auto-Discovery & Anti-AFK</h3>
+          <p data-en="Optionally continue with similar YouTube recommendations after your playlist ends—auto-saving tracks you finish and dropping ones you skip."
+             data-pl="Opcjonalnie kontynuuj odtwarzanie podobnych propozycji po zakończeniu playlisty — z automatycznym zapisem wysłuchanych utworów i usuwaniem pominiętych.">
+            Optionally continue with similar YouTube recommendations after your playlist ends—auto-saving tracks you finish and dropping ones you skip.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⇄</div>
+          <h3 data-en="GitHub Gist Cloud Sync" data-pl="Synchronizacja GitHub Gist">GitHub Gist Cloud Sync</h3>
+          <p data-en="Two-way sync between Desktop Firefox and Firefox for Android using your own private GitHub Gist, plus full local JSON export and import."
+             data-pl="Dwukierunkowa synchronizacja między Firefoksem na PC i Androidzie za pomocą własnego prywatnego GitHub Gist oraz pełny eksport i import plików JSON.">
+            Two-way sync between Desktop Firefox and Firefox for Android using your own private GitHub Gist, plus full local JSON export and import.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">↓</div>
+          <h3 data-en="1-Click Playlist Import" data-pl="Import playlist jednym kliknięciem">1-Click Playlist Import</h3>
+          <p data-en="Import existing open YouTube playlists into your local database in seconds, automatically tagging every track with the playlist title."
+             data-pl="Importuj otwarte playlisty YouTube do lokalnej bazy w kilka sekund, automatycznie oznaczając utwory tagiem z nazwą playlisty.">
+            Import existing open YouTube playlists into your local database in seconds, automatically tagging every track with the playlist title.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <h2 class="section-title" data-en="Quick start" data-pl="Szybki start">Quick start</h2>
+      <p class="section-sub" data-en="Up and running in under a minute—no account required for local use."
+         data-pl="Gotowe do działania w niecałą minutę — bez zakładania konta w trybie lokalnym.">
+        Up and running in under a minute—no account required for local use.
+      </p>
+
+      <div class="steps">
+        <div class="step-box">
+          <span class="step-num" data-en="Step 1" data-pl="Krok 1">Step 1</span>
+          <h3 data-en="Rate & tag while listening" data-pl="Oceniaj i taguj podczas słuchania">Rate & tag while listening</h3>
+          <p data-en="Open any track on YouTube or YouTube Music and click 1–10 in the bottom-right floating bar. Add tags like #focus, #workout, or #chill."
+             data-pl="Otwórz dowolny utwór na YouTube lub YouTube Music i wybierz ocenę 1–10 na pasku w prawym dolnym rogu. Dodaj tagi, np. #focus, #trening lub #chill.">
+            Open any track on YouTube or YouTube Music and click 1–10 in the bottom-right floating bar. Add tags like #focus, #workout, or #chill.
+          </p>
+        </div>
+
+        <div class="step-box">
+          <span class="step-num" data-en="Step 2" data-pl="Krok 2">Step 2</span>
+          <h3 data-en="Set your target duration" data-pl="Ustaw docelowy czas">Set your target duration</h3>
+          <p data-en="Open the extension popup, pick tag filters (1 click to include, 2 clicks to exclude), enter minutes, and click Generate playlist."
+             data-pl="Otwórz okienko wtyczki, wybierz filtry tagów (1 klik uwzględnia, 2 kliki wykluczają), wpisz liczbę minut i kliknij Generuj playlistę.">
+            Open the extension popup, pick tag filters (1 click to include, 2 clicks to exclude), enter minutes, and click Generate playlist.
+          </p>
+        </div>
+
+        <div class="step-box">
+          <span class="step-num" data-en="Step 3" data-pl="Krok 3">Step 3</span>
+          <h3 data-en="Play here or scan QR" data-pl="Odtwórz lub zeskanuj kod QR">Play here or scan QR</h3>
+          <p data-en="Click Open here to start playback in a new tab immediately, or scan the generated QR code to launch the exact playlist on your phone."
+             data-pl="Kliknij Otwórz tutaj, aby uruchomić listę w nowej karcie, lub zeskanuj wygenerowany kod QR, aby włączyć ją od razu na telefonie.">
+            Click Open here to start playback in a new tab immediately, or scan the generated QR code to launch the exact playlist on your phone.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2 class="section-title" data-en="Privacy Policy" data-pl="Polityka prywatności">Privacy Policy</h2>
+      <p class="section-sub" data-en="YT Rating Playlist does not collect, sell, or transmit personal data to the developer or any analytics/tracking services."
+         data-pl="YT Rating Playlist nie zbiera, nie sprzedaje ani nie przesyła danych osobowych do autora ani żadnych zewnętrznych systemów analitycznych.">
+        YT Rating Playlist does not collect, sell, or transmit personal data to the developer or any analytics/tracking services.
+      </p>
+
+      <div class="privacy-box">
+        <ul class="privacy-list">
+          <li>
+            <strong data-en="Local Storage:" data-pl="Pamięć lokalna:">Local Storage:</strong>
+            <span data-en=" All track ratings, tags, titles, durations, and preferences are stored locally on your device using browser.storage.local."
+                  data-pl=" Wszystkie oceny utworów, tagi, tytuły, czasy trwania i ustawienia są przechowywane lokalnie na Twoim urządzeniu w browser.storage.local.">
+              All track ratings, tags, titles, durations, and preferences are stored locally on your device using browser.storage.local.
+            </span>
+          </li>
+          <li>
+            <strong data-en="GitHub Gist Sync (Optional):" data-pl="Synchronizacja GitHub Gist (opcjonalna):">GitHub Gist Sync (Optional):</strong>
+            <span data-en=" If you connect a GitHub account, your Personal Access Token and playlist database are transmitted directly between your browser and api.github.com to store them in your own private GitHub Gist."
+                  data-pl=" Jeśli połączysz konto GitHub, Twój token dostępu oraz baza utworów są przesyłane bezpośrednio między przeglądarką a api.github.com do Twojego prywatnego Gista.">
+              If you connect a GitHub account, your Personal Access Token and playlist database are transmitted directly between your browser and api.github.com to store them in your own private GitHub Gist.
+            </span>
+          </li>
+          <li>
+            <strong data-en="QR Code Generation:" data-pl="Generowanie kodów QR:">QR Code Generation:</strong>
+            <span data-en=" When generating a playlist, the resulting YouTube playlist URL (containing only public video IDs) is sent to api.qrserver.com solely to render the QR code image in the popup."
+                  data-pl=" Podczas generowania playlisty utworzony link YouTube (zawierający wyłącznie publiczne identyfikatory filmów) jest wysyłany do api.qrserver.com wyłącznie w celu wyrenderowania obrazu QR.">
+              When generating a playlist, the resulting YouTube playlist URL (containing only public video IDs) is sent to api.qrserver.com solely to render the QR code image in the popup.
+            </span>
+          </li>
+          <li>
+            <strong data-en="YouTube Pages:" data-pl="Strony YouTube:">YouTube Pages:</strong>
+            <span data-en=" The extension reads track titles, durations, and playlist items locally inside your browser tab on YouTube and YouTube Music to provide rating and import features."
+                  data-pl=" Rozszerzenie odczytuje tytuły, czasy trwania i elementy playlist lokalnie w karcie przeglądarki na YouTube oraz YouTube Music w celu obsługi ocen i importu.">
+              The extension reads track titles, durations, and playlist items locally inside your browser tab on YouTube and YouTube Music to provide rating and import features.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div>YT Rating Playlist v1.0.1 • MIT License</div>
+        <div class="footer-links">
+          <a href="https://addons.mozilla.org/firefox/" target="_blank" rel="noopener noreferrer">Mozilla Add-ons</a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#privacy" data-en="Privacy Policy" data-pl="Polityka prywatności">Privacy Policy</a>
+        </div>
+      </div>
+      <p data-en="Disclaimer: YT Rating Playlist is an independent third-party extension and is not affiliated with, endorsed, or sponsored by YouTube or Google LLC."
+         data-pl="Zastrzeżenie: YT Rating Playlist jest niezależnym rozszerzeniem stworzonym przez społeczność i nie jest powiązane z serwisem YouTube ani firmą Google LLC.">
+        Disclaimer: YT Rating Playlist is an independent third-party extension and is not affiliated with, endorsed, or sponsored by YouTube or Google LLC.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let currentLang = "en";
+      let currentScore = "9.3";
+      const toggleBtn = document.getElementById("langToggle");
+      const ratingLabel = document.getElementById("mockRatingLabel");
+      const ratingButtons = document.querySelectorAll("#mockRatings .r-btn");
+
+      function updateRatingLabel() {
+        ratingLabel.textContent = currentLang === "en"
+          ? `Track rating: ${currentScore}/10`
+          : `Ocena utworu: ${currentScore}/10`;
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        toggleBtn.textContent = lang === "en" ? "PL" : "EN";
+
+        document.querySelectorAll("[data-en][data-pl]").forEach((el) => {
+          el.textContent = el.getAttribute(`data-${lang}`);
+        });
+
+        updateRatingLabel();
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        applyLanguage(currentLang === "en" ? "pl" : "en");
+      });
+
+      ratingButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ratingButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentScore = btn.getAttribute("data-val");
+          updateRatingLabel();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
